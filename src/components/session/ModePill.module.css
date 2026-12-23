@@ -1,0 +1,32 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 180px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid rgba(77, 107, 254, 0.28);
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 28%, transparent);
+  border-radius: 14px;
+  background: rgba(77, 107, 254, 0.08);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);
+  color: var(--dsw-alias-brand-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: var(--dsw-alias-interactive-bg-hover-accent);
+}
+
+.active {
+  border-color: var(--dsw-alias-brand-primary);
+}

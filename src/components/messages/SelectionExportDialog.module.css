@@ -1,0 +1,26 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: min(320px, 78vw);
+}
+
+.hint {
+  margin: 0;
+  color: var(--dsw-alias-text-secondary, #666);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsw-alias-text-secondary, #666);
+  word-break: break-all;
+}

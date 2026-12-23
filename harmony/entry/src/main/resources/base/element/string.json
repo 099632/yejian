@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "夜笺鸿蒙壳"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "夜笺"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "夜笺"
+    },
+    {
+      "name": "reason_internet",
+      "value": "加载夜笺网页"
+    },
+    {
+      "name": "reason_microphone",
+      "value": "语音输入"
+    }
+  ]
+}

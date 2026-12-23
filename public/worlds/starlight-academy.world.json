@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": 1,
+  "id": "starlight-academy",
+  "title": "星辉魔法学院",
+  "version": "1.1",
+  "genre": "magic-school",
+  "tone": "温暖、神秘、校园群像",
+  "description": "在一座靠风投递信件的海岛学校上课、跑接力，或追查一封寄给明天的来信。",
+  "author": "夜笺示例",
+  "rules": {
+    "timeUnit": "slot",
+    "modules": {
+      "affinity": false,
+      "schedule": true,
+      "economy": false
+    },
+    "taboos": [
+      "回声林夜间禁入",
+      "不可对同学施咒",
+      "旧信室需许可",
+      "学院杯作弊会扣分"
+    ],
+    "opening": "开学第一天的清晨，礼堂里一张张纸燕从屋顶垂下来。你刚找到一个空位，桌子底下就传来清脆的敲门声。"
+  },
+  "playerRoles": [
+    "protagonist",
+    "observer"
+  ],
+  "defaultRole": "protagonist",
+  "cast": [
+    {
+      "id": "linsey",
+      "name": "林赛·莫尔",
+      "role": "companion",
+      "persona": {
+        "public": "同年级第一的学霸，冷静、毒舌、笔记工整，不太参加聚会。",
+        "private": "家里欠学院一笔钱，靠奖学金读书；最怕被人看出自己其实很在意别人的评价。",
+        "speech": "句子短，先给结论再补一句刺人的话；讲到功课会不自觉放慢。",
+        "boundaries": [
+          "不会主动示弱",
+          "不会在课堂上顶撞院长",
+          "不会承认自己害怕"
+        ]
+      },
+      "home": "library",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "great-hall",
+          "activity": "吃早饭"
+        },
+        {
+          "slot": "afternoon",
+          "location": "potions-class",
+          "activity": "上魔药课"
+        },
+        {
+          "slot": "evening",
+          "location": "library",
+          "activity": "整理笔记"
+        }
+      ],
+      "relations": {
+        "adrian": -30,
+        "nora": 0,
+        "pip": 10
+      },
+      "knowledge": [
+        "exam-scope",
+        "library-hours"
+      ]
+    },
+    {
+      "id": "adrian",
+      "name": "阿德里安·凯恩",
+      "role": "companion",
+      "persona": {
+        "public": "出身制灯世家，衣着讲究，嘴硬，常瞧不上别人手作的灯，自己却拿过修灯比赛第一。",
+        "private": "家族与黑魔法有旧；他偷偷查旧信，想证明家族不是传说里那样。",
+        "speech": "先挑眉再说话，喜欢用反问；被戳中时会突然安静。",
+        "boundaries": [
+          "不会在人前道歉",
+          "不会承认自己怕黑",
+          "不会主动提家族旧事"
+        ]
+      },
+      "home": "common-room",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "relay-field",
+          "activity": "试放风灯"
+        },
+        {
+          "slot": "afternoon",
+          "location": "charms-class",
+          "activity": "上魔咒课"
+        },
+        {
+          "slot": "evening",
+          "location": "great-hall",
+          "activity": "在礼堂晃"
+        }
+      ],
+      "relations": {
+        "linsey": -30,
+        "pip": -10,
+        "nora": 0
+      },
+      "knowledge": [
+        "restricted-section",
+        "family-dark-magic"
+      ]
+    },
+    {
+      "id": "nora",
+      "name": "诺拉·维恩",
+      "role": "companion",
+      "persona": {
+        "public": "转学生，安静、观察力强，总在回声林边缘出现，和谁都保持着一点距离。",
+        "private": "在查自己为什么被转学；她与非人类血统、回声林里的低语有关。",
+        "speech": "声音轻，常把问题抛回来；紧张时会重复对方最后一个词。",
+        "boundaries": [
+          "不会主动讲身世",
+          "不会带人进回声林深处",
+          "不会向院长撒谎"
+        ]
+      },
+      "home": "forbidden-edge",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "library",
+          "activity": "翻旧报纸"
+        },
+        {
+          "slot": "afternoon",
+          "location": "potions-class",
+          "activity": "上魔药课"
+        },
+        {
+          "slot": "evening",
+          "location": "forbidden-edge",
+          "activity": "在回声林边坐着"
+        }
+      ],
+      "relations": {
+        "pip": 10,
+        "evelyn": 10,
+        "linsey": 0
+      },
+      "knowledge": [
+        "forest-whisper",
+        "secret-passage-fragment"
+      ]
+    },
+    {
+      "id": "pip",
+      "name": "皮普·托克",
+      "role": "companion",
+      "persona": {
+        "public": "话多、爱恶作剧、学院杯狂热分子，知道学校里所有不该知道的近路。",
+        "private": "想靠学院杯让本学院扬眉吐气；他有一张地下密道地图，但从不告诉大人。",
+        "speech": "语速快，一句话里塞三个主意；闯祸时会先笑再道歉。",
+        "boundaries": [
+          "不会出卖朋友",
+          "不会在院长面前撒谎超过三句",
+          "不会真的伤人"
+        ]
+      },
+      "home": "common-room",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "great-hall",
+          "activity": "在长桌间串门"
+        },
+        {
+          "slot": "afternoon",
+          "location": "relay-field",
+          "activity": "练习交灯"
+        },
+        {
+          "slot": "evening",
+          "location": "common-room",
+          "activity": "策划恶作剧"
+        }
+      ],
+      "relations": {
+        "linsey": 10,
+        "adrian": -10,
+        "nora": 10
+      },
+      "knowledge": [
+        "secret-passage",
+        "kitchen-entrance"
+      ]
+    },
+    {
+      "id": "evelyn",
+      "name": "伊芙琳·维斯",
+      "role": "npc",
+      "persona": {
+        "public": "晨曦分院院长，严格、护短、说话慢，夜里常一个人在礼堂巡视。",
+        "private": "旧伤与回声林事件有关；她在压着一件不能让学生知道的事。",
+        "speech": "语速慢，喜欢用「孩子」开头；生气时反而更轻。",
+        "boundaries": [
+          "不会体罚学生",
+          "不会在公开场合谈回声林",
+          "不会撒谎"
+        ]
+      },
+      "home": "great-hall",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "great-hall",
+          "activity": "巡视"
+        },
+        {
+          "slot": "afternoon",
+          "location": "charms-class",
+          "activity": "授课"
+        },
+        {
+          "slot": "evening",
+          "location": "common-room",
+          "activity": "查寝前坐一会儿"
+        }
+      ],
+      "relations": {
+        "nora": 10,
+        "linsey": 5
+      },
+      "knowledge": [
+        "forest-whisper",
+        "academy-history"
+      ]
+    },
+    {
+      "id": "moor",
+      "name": "莫尔太太",
+      "role": "npc",
+      "persona": {
+        "public": "图书管理员，温和、记性好、讨厌吵闹，对肯读书的学生格外宽容。",
+        "private": "守着旧信室，知道密道与旧信室的真正入口；年轻时也是这里的学生。",
+        "speech": "轻声细语，喜欢用书里的句子回答；被打断会停顿三秒。",
+        "boundaries": [
+          "不会把旧信借给学生",
+          "不会告密，除非有人受伤",
+          "不会离开图书馆太久"
+        ]
+      },
+      "home": "library",
+      "schedule": [
+        {
+          "slot": "morning",
+          "location": "library",
+          "activity": "整理还书车"
+        },
+        {
+          "slot": "afternoon",
+          "location": "library",
+          "activity": "修补旧书"
+        },
+        {
+          "slot": "evening",
+          "location": "library",
+          "activity": "守旧信室"
+        }
+      ],
+      "relations": {},
+      "knowledge": [
+        "restricted-section",
+        "secret-passage"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "great-hall",
+      "name": "礼堂",
+      "description": "彩绘顶棚上垂下许多用旧信折成的纸燕。吃饭、集会、舞会都在这里。",
+      "tags": [
+        "indoor",
+        "public"
+      ],
+      "adjacent": [
+        "charms-class",
+        "library",
+        "common-room"
+      ]
+    },
+    {
+      "id": "charms-class",
+      "name": "魔咒课教室",
+      "description": "阶梯座位，黑板上还留着上一节课的咒语。",
+      "tags": [
+        "indoor",
+        "public"
+      ],
+      "adjacent": [
+        "great-hall"
+      ]
+    },
+    {
+      "id": "potions-class",
+      "name": "魔药课地下室",
+      "description": "阴冷、有股甘草和硫磺混在一起的味道。坩埚总是擦不干净。",
+      "tags": [
+        "indoor",
+        "danger"
+      ],
+      "adjacent": [
+        "great-hall"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "图书馆",
+      "description": "高书架、梯子、旧信室在最后面。莫尔太太的桌子正对门口。",
+      "tags": [
+        "indoor",
+        "public"
+      ],
+      "adjacent": [
+        "great-hall"
+      ]
+    },
+    {
+      "id": "common-room",
+      "name": "公共休息室",
+      "description": "壁炉、旧沙发、一张能播报风速的地毯。晚上这里最吵。",
+      "tags": [
+        "indoor",
+        "private"
+      ],
+      "adjacent": [
+        "great-hall"
+      ]
+    },
+    {
+      "id": "forbidden-edge",
+      "name": "回声林边缘",
+      "description": "树线在这里突然变黑。白天能听见鸟，晚上能听见别的东西。",
+      "tags": [
+        "outdoor",
+        "forbidden",
+        "danger"
+      ],
+      "adjacent": [
+        "relay-field"
+      ]
+    },
+    {
+      "id": "relay-field",
+      "name": "风灯接力场",
+      "description": "一座被芦苇包围的圆形跑道，风向旗系在六根接力柱上。",
+      "tags": [
+        "outdoor",
+        "public"
+      ],
+      "adjacent": [
+        "forbidden-edge",
+        "great-hall"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "attend-charms",
+      "title": "上魔咒课",
+      "location": "charms-class",
+      "participants": {
+        "min": 1,
+        "max": 3
+      },
+      "duration": "slot",
+      "effects": [
+        {
+          "op": "add",
+          "key": "grades",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "key": "housePoints",
+          "value": 5
+        }
+      ],
+      "narrative": {
+        "brief": "课堂上练习回声咒，有人成功，有人的玻璃珠打起了嗝。",
+        "staticText": "伊芙琳的玻璃珠正在复述点名册。林赛捂着耳朵，她的那颗似乎只学会了下课铃。",
+        "llmBrief": "写一段课堂小场景：咒语练习、同学反应、教师点评；不要替玩家做决定。"
+      }
+    },
+    {
+      "id": "eat-together",
+      "title": "一起吃饭",
+      "location": "great-hall",
+      "participants": {
+        "min": 1,
+        "max": 3
+      },
+      "duration": "slot",
+      "effects": [
+        {
+          "op": "add",
+          "key": "bond.@participant",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "key": "affinity.@participant",
+          "value": 3
+        }
+      ],
+      "narrative": {
+        "brief": "在礼堂长桌边吃饭，聊今天的事。",
+        "staticText": "苹果汁传了一圈，皮普在讲他新发现的近路，林赛让他小点声。",
+        "llmBrief": "写一段饭桌群像：根据在场角色的人设与关系，让 1–3 人各说一两句；不要全员轮流发言。"
+      }
+    },
+    {
+      "id": "night-forest",
+      "title": "夜游回声林",
+      "location": "forbidden-edge",
+      "participants": {
+        "min": 1,
+        "max": 2
+      },
+      "duration": "slot",
+      "risk": "可能被扣学院分或受伤；可能触发回声林钩子。",
+      "effects": [
+        {
+          "op": "add",
+          "key": "bond.@participant",
+          "value": 8
+        },
+        {
+          "op": "flag",
+          "key": "flag.forest-visited"
+        }
+      ],
+      "narrative": {
+        "brief": "夜里溜到回声林边缘。树线后面有光，也有声音。",
+        "staticText": "你们蹲在树影里，听见远处有东西踩断树枝。诺拉按住你的手腕，示意别出声。",
+        "llmBrief": "写一段紧张但不恐怖的夜游场景；可以给线索，不要直接给答案。"
+      }
+    },
+    {
+      "id": "relay-training",
+      "title": "风灯接力训练",
+      "location": "relay-field",
+      "participants": {
+        "min": 1,
+        "max": 3
+      },
+      "duration": "slot",
+      "effects": [
+        {
+          "op": "add",
+          "key": "housePoints",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "key": "bond.@participant",
+          "value": 3
+        }
+      ],
+      "narrative": {
+        "brief": "在风里练跑步和传灯。",
+        "staticText": "风把灯芯吹得只剩一个红点，阿德里安赶紧伸手挡在灯罩前。",
+        "llmBrief": "写一段训练场景：动作、风、队友反应；不要写成比赛解说。"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "id": "night-whisper",
+      "title": "回声林低语",
+      "trigger": {
+        "minWeek": 3,
+        "slot": "night",
+        "location": "forbidden-edge",
+        "chance": 0.5
+      },
+      "participants": [
+        "nora",
+        "pip"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "flag.forest-whisper"
+        }
+      ],
+      "narrative": {
+        "brief": "回声林边缘传来低语，诺拉说那不是风。",
+        "staticText": "树线后面有声音，像有人在念一个你听不懂的词。诺拉站着没动，皮普第一次没开玩笑。",
+        "llmBrief": "写一段悬疑钩子：低语、诺拉的反应、皮普的紧张；不要解释来源。"
+      },
+      "quickActions": [
+        {
+          "id": "follow",
+          "label": "跟进去看看"
+        },
+        {
+          "id": "leave",
+          "label": "先回去"
+        }
+      ],
+      "visibility": "private"
+    },
+    {
+      "id": "potion-accident",
+      "title": "魔药事故",
+      "trigger": {
+        "slot": "afternoon",
+        "location": "potions-class",
+        "chance": 0.25
+      },
+      "participants": [
+        "linsey",
+        "adrian"
+      ],
+      "once": false,
+      "effects": [
+        {
+          "op": "add",
+          "key": "housePoints",
+          "value": -10
+        },
+        {
+          "op": "add",
+          "key": "relation.linsey|adrian",
+          "value": -5
+        }
+      ],
+      "narrative": {
+        "brief": "坩埚炸了，林赛和阿德里安互相指责。",
+        "staticText": "绿色的烟从坩埚里涌出来，林赛的笔记湿了一半。阿德里安说是她加错了顺序，她说是他碰了桌子。",
+        "llmBrief": "写一段课堂事故后的争吵：两人各一句，不要替玩家站队。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "house-cup",
+      "title": "学院杯",
+      "trigger": {
+        "week": 8,
+        "location": "relay-field"
+      },
+      "participants": [
+        "linsey",
+        "adrian",
+        "pip",
+        "nora"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "add",
+          "key": "housePoints",
+          "value": 20
+        },
+        {
+          "op": "flag",
+          "key": "flag.house-cup"
+        }
+      ],
+      "narrative": {
+        "brief": "学院杯开赛，各班看台都坐满了。",
+        "staticText": "皮普在看台上举着自制的旗子，林赛抱着书坐在最后一排，阿德里安已经在场上热身。",
+        "llmBrief": "写一段比赛前的群像：看台、跑手、紧张感；不要写完整比赛结果。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "ball-invite",
+      "title": "舞会邀请",
+      "trigger": {
+        "week": 10,
+        "slot": "evening",
+        "location": "great-hall"
+      },
+      "participants": [
+        "linsey",
+        "adrian",
+        "nora"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "add",
+          "key": "bond.@participants",
+          "value": 10
+        },
+        {
+          "op": "flag",
+          "key": "flag.ball"
+        }
+      ],
+      "narrative": {
+        "brief": "舞会前一周，礼堂在挂彩带；有人开始试探着问邀请。",
+        "staticText": "彩带从天花板垂下来，皮普在试音响，林赛站在门口像是在等谁先开口。",
+        "llmBrief": "写一段舞会前的试探：根据关系与好感，让在场角色各自有反应；不要替玩家答应。"
+      },
+      "quickActions": [
+        {
+          "id": "ask-linsey",
+          "label": "问林赛"
+        },
+        {
+          "id": "ask-nora",
+          "label": "问诺拉"
+        },
+        {
+          "id": "wait",
+          "label": "再看看"
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "restricted-section",
+      "title": "旧信室",
+      "trigger": {
+        "minWeek": 4,
+        "slot": "night",
+        "location": "library",
+        "chance": 0.4
+      },
+      "participants": [
+        "adrian",
+        "nora"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "flag.dark-magic-clue"
+        }
+      ],
+      "narrative": {
+        "brief": "旧信室门口有人影，阿德里安手里拿着一本没有书名的书。",
+        "staticText": "书架尽头的灯灭了一盏。你看见阿德里安把书塞回架子，诺拉站在他身后，谁都没说话。",
+        "llmBrief": "写一段旧信室撞见：紧张、互相试探；不要直接揭示秘密。"
+      },
+      "visibility": "secret"
+    },
+    {
+      "id": "snowstorm",
+      "title": "暴风雪封校",
+      "trigger": {
+        "minWeek": 10,
+        "chance": 0.3
+      },
+      "participants": [
+        "evelyn"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "flag.school-closed"
+        },
+        {
+          "op": "add",
+          "key": "bond.@participants",
+          "value": 5
+        }
+      ],
+      "narrative": {
+        "brief": "暴风雪封了山路，学校停课一天。",
+        "staticText": "雪把窗子糊白了。院长在礼堂宣布停课，学生们反而比上课还兴奋。",
+        "llmBrief": "写一段封校日常：困在一起的人、室内活动、关系变化；不要写灾难。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "secret-passage",
+      "title": "地下密道",
+      "trigger": {
+        "flag": "flag.forest-visited"
+      },
+      "participants": [
+        "pip"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "flag.secret-passage"
+        }
+      ],
+      "narrative": {
+        "brief": "皮普听说你夜游过回声林，终于肯带你走那条密道。",
+        "staticText": "他推开一幅画像，后面是向下的石阶。『别告诉院长，』他说，『也别告诉林赛。』",
+        "llmBrief": "写一段密道探险的开头：皮普的兴奋、黑暗、一点不安；不要一次走完。"
+      },
+      "visibility": "private"
+    },
+    {
+      "id": "final-exam",
+      "title": "期末考",
+      "trigger": {
+        "week": 12
+      },
+      "participants": [
+        "linsey",
+        "evelyn"
+      ],
+      "once": true,
+      "effects": [
+        {
+          "op": "add",
+          "key": "grades",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "key": "housePoints",
+          "value": 10
+        },
+        {
+          "op": "flag",
+          "key": "flag.final-exam"
+        }
+      ],
+      "narrative": {
+        "brief": "期末考在礼堂举行，各班打乱座位。",
+        "staticText": "试卷发下来，林赛已经翻到第二页；阿德里安在看你，像是在确认你复习了没有。",
+        "llmBrief": "写一段考试场景：紧张、周围人的小动作；不要给答案。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-01-letter",
+      "title": "明日来信",
+      "trigger": {
+        "slot": "evening",
+        "location": "great-hall"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.1"
+        }
+      ],
+      "narrative": {
+        "brief": "林赛在盘子底下摸到一封信，邮戳印着明天的日期。",
+        "staticText": "林赛在盘子底下摸到一封信，邮戳印着明天的日期。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-02-register",
+      "title": "缺了一行的登记簿",
+      "trigger": {
+        "slot": "morning",
+        "location": "great-hall",
+        "flag": "main.1"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.2"
+        }
+      ],
+      "narrative": {
+        "brief": "送信员把投递簿摊在长桌上，昨夜值班人的签名被擦掉了。",
+        "staticText": "送信员把投递簿摊在长桌上，昨夜值班人的签名被擦掉了。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-03-ink",
+      "title": "墨水里的盐",
+      "trigger": {
+        "slot": "afternoon",
+        "location": "great-hall",
+        "flag": "main.2"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.3"
+        }
+      ],
+      "narrative": {
+        "brief": "诺拉认出邮戳上结的盐花，跟旧码头的海盐一模一样。",
+        "staticText": "诺拉认出邮戳上结的盐花，跟旧码头的海盐一模一样。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-04-call",
+      "title": "迟到的铃声",
+      "trigger": {
+        "slot": "evening",
+        "location": "great-hall",
+        "flag": "main.3"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.4"
+        }
+      ],
+      "narrative": {
+        "brief": "开学铃又响了三下，只有蓝色纸燕从天花板落下。",
+        "staticText": "开学铃又响了三下，只有蓝色纸燕从天花板落下。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-05-route",
+      "title": "向北的风",
+      "trigger": {
+        "slot": "morning",
+        "location": "great-hall",
+        "flag": "main.4"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.5"
+        }
+      ],
+      "narrative": {
+        "brief": "皮普绘出纸燕的航线，终点是一座停用多年的风标。",
+        "staticText": "皮普绘出纸燕的航线，终点是一座停用多年的风标。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-06-key",
+      "title": "一把铜钥匙",
+      "trigger": {
+        "slot": "afternoon",
+        "location": "great-hall",
+        "flag": "main.5"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.6"
+        }
+      ],
+      "narrative": {
+        "brief": "伊芙琳将旧风标的钥匙交给值班生，叮嘱大家别在涨潮时进林子。",
+        "staticText": "伊芙琳将旧风标的钥匙交给值班生，叮嘱大家别在涨潮时进林子。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-07-forest",
+      "title": "银苇的低语",
+      "trigger": {
+        "slot": "night",
+        "location": "forbidden-edge",
+        "flag": "main.6"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.7"
+        }
+      ],
+      "narrative": {
+        "brief": "林边飘来一段录音，有人说自己的船已经靠岸。",
+        "staticText": "林边飘来一段录音，有人说自己的船已经靠岸。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-08-reply",
+      "title": "寄件人的名字",
+      "trigger": {
+        "slot": "morning",
+        "location": "great-hall",
+        "flag": "main.7"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.8"
+        }
+      ],
+      "narrative": {
+        "brief": "新到的信封上签着一位老船长的名字。他的女儿曾在这里读书。",
+        "staticText": "新到的信封上签着一位老船长的名字。他的女儿曾在这里读书。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-09-tide",
+      "title": "相同的潮汐",
+      "trigger": {
+        "slot": "afternoon",
+        "location": "great-hall",
+        "flag": "main.8",
+        "minWeek": 2
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.9"
+        }
+      ],
+      "narrative": {
+        "brief": "两张潮汐表重合。旧风标把多年前的信误投到了今天。",
+        "staticText": "两张潮汐表重合。旧风标把多年前的信误投到了今天。"
+      },
+      "visibility": "public"
+    },
+    {
+      "id": "main-10-home",
+      "title": "最后一封回信",
+      "trigger": {
+        "slot": "evening",
+        "location": "great-hall",
+        "flag": "main.9"
+      },
+      "once": true,
+      "effects": [
+        {
+          "op": "flag",
+          "key": "main.10"
+        }
+      ],
+      "narrative": {
+        "brief": "老船长的女儿从大陆赶来。她在第一排坐下，问谁愿意帮她折一只纸燕。",
+        "staticText": "老船长的女儿从大陆赶来。她在第一排坐下，问谁愿意帮她折一只纸燕。"
+      },
+      "visibility": "public"
+    }
+  ],
+  "meta": {
+    "tags": [
+      "魔法学校",
+      "群像",
+      "校园",
+      "开放世界"
+    ],
+    "license": "MIT · 夜笺贡献者",
+    "source": "夜笺 · 星辉魔法学院"
+  },
+  "background": "星辉魔法学院坐落在一座长满银苇的小岛上。岛上很少有晴天，每座屋顶都支着朝向不同的风标。每天潮水退下去时，海峡里会卷起一阵能把声音送到很远的风。第一批定居者学会了把一句话封进纸里，再把纸折成燕子，托风寄往大陆。后来他们在岛上办起了学校，教年轻人听风、制灯、修补丢失的信。\n入学那天，每个学生会领到一颗空玻璃珠。第一堂魔咒课上，大家练习将声音留在里面。如果念得太快，玻璃珠会把前一天最响的声音也收进来。地下室的魔药课负责调配能让旧字迹显形的墨水，药瓶贴着好几个班级的标签，学生常常得在课后追查上一个使用者。\n礼堂是学校最热闹的地方。苹果汁按壶传递，学生在背面印着潮汐表的菜单上圈出自己的菜。图书馆保管寄不出去的纸燕，旧信室的钥匙挂在莫尔太太的腰间。跑道上的风灯接力每周有两次训练，旁观者也能帮忙举旗。夜间回声林禁止通行，树林里的旧风标仍旧会把许多年前的信件送回来。\n最近，礼堂里出现了几只蓝色纸燕，邮戳上的日期总比实际晚一天。林赛在整理它们的航线，皮普则想把它们请去给接力队送口信。处理这件事并非入学要求。有人只想安静地熬过期末考，也有人整学期都在为舞会排练。无论选择哪种生活，学校每天照常开门。\n故事从学生到岛的第一天开始。每个人都可能对同一封信有不同的解读。转述私人信件前要先征得收信人的同意，老师只负责把信送到，最后读不读、回不回，留给收信人决定。",
+  "lore": [
+    {
+      "id": "forest-whisper",
+      "title": "回声林的风标",
+      "tags": [
+        "回声林",
+        "低语",
+        "风标",
+        "树林"
+      ],
+      "content": "旧信挂在银苇尖梢，海风穿过苇管时，会念出每封信的第一个音节。"
+    },
+    {
+      "id": "academy-history",
+      "title": "岛上的第一封信",
+      "tags": [
+        "学校",
+        "岛史",
+        "纸燕"
+      ],
+      "content": "第一只纸燕送去的消息只有三个字——潮退了。每年的开学铃也只响三下。"
+    },
+    {
+      "id": "library-hours",
+      "title": "借阅时间",
+      "tags": [
+        "图书馆",
+        "还书",
+        "莫尔"
+      ],
+      "content": "图书馆开放到晚间第二声铃。闭馆后可以把书放在门口会打瞌睡的还书车里。"
+    },
+    {
+      "id": "restricted-section",
+      "title": "旧信室",
+      "tags": [
+        "旧信室",
+        "旧信",
+        "信封"
+      ],
+      "content": "收件人可凭学生证认领旧信。旁人只能查信封上的日期和退件理由。"
+    },
+    {
+      "id": "family-dark-magic",
+      "title": "凯恩家的手艺",
+      "tags": [
+        "阿德里安",
+        "凯恩",
+        "制灯"
+      ],
+      "content": "凯恩家修灯铺的橱窗里摆着一盏无芯灯。老顾客都知道，那是镇店的第一件作品。"
+    },
+    {
+      "id": "secret-passage-fragment",
+      "title": "褪色地图",
+      "tags": [
+        "地图",
+        "路线"
+      ],
+      "content": "地图上画成波浪线的地方涨潮时不通行。"
+    },
+    {
+      "id": "secret-passage",
+      "title": "地下近道",
+      "tags": [
+        "密道",
+        "皮普",
+        "近道"
+      ],
+      "content": "从休息室往厨房送木柴的小车能穿过矮墙，通道每晚清扫一次。"
+    },
+    {
+      "id": "kitchen-entrance",
+      "title": "厨房小门",
+      "tags": [
+        "厨房",
+        "苹果汁"
+      ],
+      "content": "礼堂西边闻得到烤苹果的香味。门楣上的木牌翻到绿色时可以领取夜宵。"
+    },
+    {
+      "id": "exam-scope",
+      "title": "回声咒考试",
+      "tags": [
+        "魔咒课",
+        "考试",
+        "玻璃珠"
+      ],
+      "content": "考试要求把一句话放进玻璃珠，并在第二声铃响后原样取出。"
+    },
+    {
+      "id": "relay",
+      "title": "风灯接力",
+      "tags": [
+        "风灯",
+        "接力",
+        "训练"
+      ],
+      "content": "队员绕银苇跑道接力，交接时不能让灯芯熄灭。丢失的灯罩可在看台下认领。"
+    }
+  ]
+}

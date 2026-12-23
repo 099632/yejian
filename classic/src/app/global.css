@@ -1,0 +1,167 @@
+:root {
+  --message-list-max-width: 840px;
+  --message-list-padding-horizontal: 44px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --message-list-max-width: 712px;
+    --message-list-padding-horizontal: 36px;
+  }
+}
+
+body[data-classic-chat-palette='paper'] {
+  --yj-classic-chat-canvas: #f8f2e5d9;
+  --yj-classic-chat-user: #f0dfbe;
+  --yj-classic-chat-reply: #fff9ef;
+  --yj-classic-chat-border: #e4d4bd;
+}
+
+body[data-classic-chat-palette='nord'] {
+  --yj-classic-chat-canvas: #edf3f7d9;
+  --yj-classic-chat-user: #dbe9f4;
+  --yj-classic-chat-reply: #f4f8fc;
+  --yj-classic-chat-border: #c0d4e3;
+}
+
+body[data-classic-chat-palette='violet'] {
+  --yj-classic-chat-canvas: #f3edf9d9;
+  --yj-classic-chat-user: #e9dcf4;
+  --yj-classic-chat-reply: #faf6ff;
+  --yj-classic-chat-border: #ddcde9;
+}
+
+body.dark[data-classic-chat-palette='paper'] {
+  --yj-classic-chat-canvas: #241e17d9;
+  --yj-classic-chat-user: #3d3023;
+  --yj-classic-chat-reply: #302820;
+  --yj-classic-chat-border: #594837;
+}
+
+body.dark[data-classic-chat-palette='nord'] {
+  --yj-classic-chat-canvas: #222d3bd9;
+  --yj-classic-chat-user: #34495a;
+  --yj-classic-chat-reply: #2a3748;
+  --yj-classic-chat-border: #486073;
+}
+
+body.dark[data-classic-chat-palette='violet'] {
+  --yj-classic-chat-canvas: #2a2235d9;
+  --yj-classic-chat-user: #42304f;
+  --yj-classic-chat-reply: #352843;
+  --yj-classic-chat-border: #5c486a;
+}
+
+body {
+  overflow: hidden;
+  margin: 0;
+  word-break: break-word;
+  font-family: var(--dsw-font-family);
+  font-size: var(--ds-font-size-m);
+  color: var(--dsw-alias-label-primary);
+  background-color: var(--dsw-alias-bg-base);
+  -webkit-text-size-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'kern';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --scroll-color: rgba(0, 0, 0, 0.08);
+  --scroll-color-hover: rgba(0, 0, 0, 0.15);
+}
+
+body.dark {
+  color-scheme: dark;
+}
+
+body[data-ds-dark-theme] {
+  --scroll-color: rgba(255, 255, 255, 0.15);
+  --scroll-color-hover: rgba(255, 255, 255, 0.24);
+}
+
+body.change-theme *,
+body.change-theme *::before,
+body.change-theme *::after {
+  transition: none !important;
+}
+
+@media not all and (min-width: 768px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* 美化：玻璃拟态 / 圆润（只影响显示，不进入请求或聊天数据） */
+/* 玻璃背景跟随当前配色/背景，不再用固定紫色渐变 */
+body[data-yj-glass] [data-yj-app-frame] {
+  background-image:
+    radial-gradient(
+      circle at 18% 10%,
+      color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent),
+      transparent 52%
+    ),
+    var(
+      --yj-bg-image,
+      linear-gradient(135deg, var(--yj-bg-tone, var(--dsw-alias-bg-base)), var(--dsw-alias-bg-layer-2))
+    );
+}
+/* 纯色 / 低饱和聊天背景：浅暗各一套，跟随主题切换 */
+body[data-yj-bg='sand'] { --yj-bg-tone: #f6efe3; }
+body[data-yj-bg='sand'][data-ds-dark-theme] { --yj-bg-tone: #2a251d; }
+body[data-yj-bg='mist'] { --yj-bg-tone: #eef3f8; }
+body[data-yj-bg='mist'][data-ds-dark-theme] { --yj-bg-tone: #1b2430; }
+body[data-yj-bg='mint'] { --yj-bg-tone: #edf6f0; }
+body[data-yj-bg='mint'][data-ds-dark-theme] { --yj-bg-tone: #17251d; }
+body[data-yj-bg='rose'] { --yj-bg-tone: #fbf0f3; }
+body[data-yj-bg='rose'][data-ds-dark-theme] { --yj-bg-tone: #2a1d22; }
+body[data-yj-bg='dusk'] { --yj-bg-tone: #f0ece5; }
+body[data-yj-bg='dusk'][data-ds-dark-theme] { --yj-bg-tone: #242119; }
+body[data-yj-bg='night'] { --yj-bg-tone: #e9ecef; --yj-bg-dim: 0; }
+body[data-yj-bg='night'][data-ds-dark-theme] { --yj-bg-tone: #121418; }
+body[data-yj-glass] [data-yj-surface='sider'] {
+  background-color: var(--dsw-specific-sidebar-fill);
+  background-color: color-mix(in srgb, var(--dsw-specific-sidebar-fill) var(--yj-glass-alpha, 62%), transparent);
+  border-right-color: transparent;
+  backdrop-filter: blur(20px) saturate(1.25);
+}
+body[data-yj-glass] [data-yj-surface='composer'] {
+  background: var(--dsw-specific-input-major);
+  background: color-mix(in srgb, var(--dsw-specific-input-major) var(--yj-glass-alpha, 64%), transparent);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+body[data-yj-rounded] [data-yj-surface='sider'] {
+  height: calc(100% - 16px);
+  margin: 8px 0 8px 8px;
+  border-right: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+body[data-yj-rounded] [data-yj-surface='composer'] {
+  border-radius: 26px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  body[data-yj-glass] [data-yj-surface='sider'],
+  body[data-yj-glass] [data-yj-surface='composer'] {
+    backdrop-filter: none;
+    background-color: var(--dsw-specific-sidebar-fill);
+  }
+}
+
+/* 对话外界面字号：只缩放侧栏/输入区/设置弹窗，消息正文不受影响 */
+body[data-yj-ui-scale] [data-yj-surface='sider'],
+body[data-yj-ui-scale] [data-yj-surface='composer'],
+body[data-yj-ui-scale] [role='dialog'] {
+  zoom: var(--yj-ui-scale, 1);
+}
+@media (max-width: 640px) {
+  body[data-yj-ui-scale] [role='dialog'],
+  body[data-yj-ui-scale] [data-yj-surface='sider'],
+  body[data-yj-ui-scale] [data-yj-surface='composer'] {
+    /* 手机上放大太多会横向溢出，最多 1.15 倍 */
+    zoom: min(var(--yj-ui-scale, 1), 1.15);
+  }
+}

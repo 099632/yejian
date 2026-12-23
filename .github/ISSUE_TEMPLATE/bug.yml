@@ -1,0 +1,33 @@
+name: 问题反馈
+description: 报告启动、导入、对话或显示异常
+body:
+  - type: markdown
+    attributes:
+      value: "这里是公开页面。请用虚构内容复现，勿上传 Key、真实聊天、诊断原件或备份。安全问题请查看 SECURITY.md。"
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 版本
+      options: [夜笺新版, 夜笺经典版, 两版都有, 不确定]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 版本号与运行环境
+      description: 请说明网页、PWA 或安装包，以及系统和浏览器或 WebView 版本。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样触发
+      description: 白屏请注明是首次安装还是升级。对话问题请注明是否设置目标字数。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望和实际表现
+    validations:
+      required: true

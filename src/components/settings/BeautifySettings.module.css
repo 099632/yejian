@@ -1,0 +1,136 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  min-width: 0;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 420px;
+}
+
+.previewTitle {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 1px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.22));
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-2, transparent);
+}
+
+.userBubble {
+  align-self: flex-end;
+  max-width: 90%;
+  border: 1px solid transparent;
+  background: var(--dsw-specific-sidebar-nav-item-active-accent);
+  color: var(--dsw-alias-label-primary);
+  word-break: break-word;
+}
+
+.assistant {
+  align-self: stretch;
+  border: 1px solid transparent;
+  color: var(--dsw-alias-label-primary);
+  word-break: break-word;
+}
+
+.card {
+  padding: 9px 11px;
+  border: 1px solid var(--yj-emphasis-border, transparent);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2, transparent);
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--dsw-alias-label-primary);
+}
+
+.cardHint {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+@media not all and (min-width: 768px) {
+  .preview {
+    max-width: none;
+  }
+}
+
+.skinGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.skinCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skinCard[aria-pressed='true'] {
+  border-color: var(--dsw-alias-brand-primary);
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-brand-primary);
+}
+
+.skinSwatch {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 7px;
+}
+
+.skinDot {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.skinName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media not all and (min-width: 768px) {
+  .skinGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

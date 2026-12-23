@@ -1,0 +1,187 @@
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  height: 60px;
+  padding: 12px 18px 0;
+  box-sizing: border-box;
+  background: var(--dsw-alias-bg-base);
+}
+
+.title {
+  max-width: 480px;
+  padding: 8px 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+}
+
+.groupBadge {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-brand-text);
+  background: rgba(77, 107, 254, 0.1);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);
+}
+
+.withCollapsedSider {
+  margin-left: 113px;
+}
+
+.inputContainer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--message-list-max-width) - 64px);
+  max-width: calc(100% - 32px);
+  margin: auto auto 0;
+  /* 不要给整块输入区加主题色渐变：会把「内容由 AI 生成」衬成一块与背景不同的色块 */
+  background: transparent;
+}
+
+.caveat {
+  width: 100%;
+  padding: 6px 0;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--dsw-alias-label-tertiary);
+  user-select: none;
+}
+
+@media not all and (min-width: 768px) {
+  .inputContainer {
+    position: relative;
+    bottom: auto;
+    flex-shrink: 0;
+    margin: 0 auto;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.headerActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media not all and (min-width: 768px) {
+  /* 手机键盘弹出时，把免责声明让给输入和消息，不再挤成一整块 */
+  .inputContainer:has(textarea:focus) .caveat {
+    display: none;
+  }
+}
+
+/* 上下文接近窗口时的小提醒：不拦发送，只提示可以整理 */
+.contextWarn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  margin: 0 4px 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.06);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.contextWarnAction {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  color: var(--dsw-alias-label-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contextWarnClose {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.chipBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chipMore {
+  display: contents;
+}
+
+.chipToggle {
+  display: none;
+  flex-shrink: 0;
+  padding: 0 8px;
+  height: 28px;
+  border: 1px solid var(--dsw-alias-border-secondary, rgba(128, 128, 128, 0.25));
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media not all and (min-width: 768px) {
+  .chipBar {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .chipMore {
+    display: none;
+  }
+
+  .chipMoreExpanded {
+    display: contents;
+  }
+
+  .chipToggle {
+    display: inline-flex;
+    align-items: center;
+  }
+}

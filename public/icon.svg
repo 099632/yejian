@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2038"/>
+      <stop offset="1" stop-color="#0b0d15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="22%" cy="16%" r="72%">
+      <stop offset="0" stop-color="#4d6bfe" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4d6bfe" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#05060a" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <g transform="rotate(-6 256 260)" filter="url(#shadow)">
+    <path d="M146 174 Q150 160 166 158 L330 140 L356 174 L374 340 Q376 356 360 358 L176 382 Q160 384 156 368 Z" fill="#f7f1e5"/>
+    <path d="M330 140 L356 174 L330 174 Z" fill="#d8cfbd"/>
+    <path d="M220 210 A46 46 0 1 0 220 292 A36 36 0 1 1 220 210 Z" fill="#4d6bfe"/>
+    <rect x="200" y="302" width="104" height="7" rx="3.5" fill="#c9c0af"/>
+    <rect x="200" y="322" width="76" height="7" rx="3.5" fill="#d8cfbd"/>
+    <circle cx="308" cy="330" r="28" fill="#4d6bfe"/>
+    <path d="M308 315 L312 325 L323 326 L315 333 L317 344 L308 338 L299 344 L301 333 L293 326 L304 325 Z" fill="#f7f1e5"/>
+  </g>
+  <path d="M420 104 L425 118 L440 123 L425 128 L420 142 L415 128 L400 123 L415 118 Z" fill="#ff6b5e"/>
+  <circle cx="98" cy="414" r="6" fill="#8fa2ff" opacity=".9"/>
+</svg>

@@ -1,0 +1,15 @@
+.view { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.header { display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 14px 18px; }
+.title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+.messages { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 18px; max-width: 760px; width: 100%; margin: 0 auto; }
+.userBubble { text-align: left; word-break: break-word; align-self: flex-end; max-width: 85%; padding: 10px 12px; border-radius: 14px 14px 4px 14px; background: var(--dsw-specific-sidebar-nav-item-active-accent); color: var(--dsw-alias-label-primary); white-space: pre-wrap; }
+.assistantBubble { align-self: stretch; text-align: left; padding: 12px 14px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 14px 14px 14px 4px; line-height: 1.8; white-space: pre-wrap; }
+.bubbleText { font-size: 14px; text-align: left; word-break: break-word; }
+.bubbleMeta { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--dsw-alias-label-tertiary); }
+.link { border: 0; background: transparent; color: var(--dsw-alias-brand-text); font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+.composer { flex-shrink: 0; padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--dsw-alias-border-l2); }
+.input { width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 1.7; }
+.composerActions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.welcome { padding: 28px 18px; text-align: center; color: var(--dsw-alias-label-secondary); font-size: 13px; }
+.welcomeTitle { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.error { color: var(--dsw-alias-label-error); font-size: 12px; }

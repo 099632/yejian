@@ -1,0 +1,93 @@
+/* 圆角方形，和顶栏其它入口的形状呼应；高度与 30px 的笺外按钮接近，数字保持 12px 清晰。
+   0.3.9 恢复「颜色提示」：浅色底 + 同色系数字按上下文档位变化；
+   老内核（Chromium <111 不支持 color-mix）先用显式 rgba 档位色，支持时再叠 color-mix 让深浅主题都协调。 */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 8px;
+  /* 旧内核回退：直接给 rgba，不依赖 color-mix，颜色提示不会消失 */
+  background: var(--context-tint);
+  color: var(--context-ink);
+  font: var(--dsw-font-xs-12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--ds-transition-duration) var(--ds-ease-in-out);
+}
+
+/* 新内核：档位色与当前主题的第二层背景混合，浅色/深色主题都有明显的档位色 */
+@supports (background: color-mix(in srgb, white, black)) {
+  .meter {
+    background: color-mix(in srgb, var(--context-color) 18%, var(--dsw-alias-bg-layer-2));
+  }
+}
+
+.meter:hover {
+  background: var(--context-tint-strong);
+}
+
+@supports (background: color-mix(in srgb, white, black)) {
+  .meter:hover {
+    background: color-mix(in srgb, var(--context-color) 28%, var(--dsw-alias-bg-layer-2));
+  }
+}
+
+.meter:focus-visible {
+  outline: 2px solid var(--dsw-alias-button-primary-fill);
+  outline-offset: 1px;
+}
+
+.value {
+  line-height: 1;
+}
+
+/* 0–40% 蓝、40–60% 橙、60% 以上红：和三段配色的阈值一致 */
+.low {
+  --context-color: #2f7cf6;
+  --context-tint: rgba(47, 124, 246, 0.16);
+  --context-tint-strong: rgba(47, 124, 246, 0.26);
+  --context-ink: #1b5fd0;
+}
+
+.mid {
+  --context-color: #f5a524;
+  --context-tint: rgba(245, 165, 36, 0.18);
+  --context-tint-strong: rgba(245, 165, 36, 0.3);
+  --context-ink: #9a5b00;
+}
+
+.high {
+  --context-color: #f04438;
+  --context-tint: rgba(240, 68, 56, 0.16);
+  --context-tint-strong: rgba(240, 68, 56, 0.28);
+  --context-ink: #c22a1f;
+}
+
+/* 深色主题：底色更透一层档位色，数字换成同色系的亮色，避免在深底上看不清 */
+[data-ds-dark-theme] .low {
+  --context-color: #4d9cff;
+  --context-tint: rgba(77, 156, 255, 0.22);
+  --context-tint-strong: rgba(77, 156, 255, 0.34);
+  --context-ink: #8ec1ff;
+}
+
+[data-ds-dark-theme] .mid {
+  --context-color: #ffb62e;
+  --context-tint: rgba(255, 182, 46, 0.22);
+  --context-tint-strong: rgba(255, 182, 46, 0.34);
+  --context-ink: #ffc94a;
+}
+
+[data-ds-dark-theme] .high {
+  --context-color: #ff5b4f;
+  --context-tint: rgba(255, 91, 79, 0.24);
+  --context-tint-strong: rgba(255, 91, 79, 0.36);
+  --context-ink: #ff9a91;
+}

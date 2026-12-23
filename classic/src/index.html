@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#4d6bfe" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="夜笺经典版" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="夜笺 · 把旧对话带走，用自己的 API Key 接着聊。" />
+    <script>
+      // 首屏 HTML 解析前就把根背景设成当前主题，避免深色模式先闪一帧白屏。
+      (function () {
+        try {
+          var preference = localStorage.getItem('yejian:theme-preference')
+          var dark =
+            preference === 'dark' ||
+            (preference !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var background = dark ? '#16181c' : '#f7f8fa'
+          document.documentElement.style.backgroundColor = background
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', background)
+        } catch (error) {}
+      })()
+    </script>
+
+    <script>
+      // 白屏兜底：主包加载失败 / 启动超时时给出可操作提示，只清网页缓存，不删除聊天数据。
+      (function () {
+        var boot = (window.__yejianBoot = {
+          mounted: false,
+          shown: false,
+          reason: '',
+          ok: function () {
+            boot.mounted = true
+            var node = document.getElementById('__yejian_boot_guard')
+            if (node && node.parentNode) node.parentNode.removeChild(node)
+            boot.shown = false
+          },
+          show: function (detail, force) {
+            if (boot.shown || (boot.mounted && !force)) return
+            boot.shown = true
+            boot.reason = boot.reason || String(detail || '')
+            var zh = (navigator.language || '').toLowerCase().indexOf('zh') === 0
+            var meta = document.querySelector('meta[name="application-version"]')
+            var version = (meta && meta.getAttribute('content')) || ''
+            var wrap = document.createElement('div')
+            wrap.id = '__yejian_boot_guard'
+            wrap.setAttribute('role', 'alert')
+            wrap.style.cssText =
+              'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;' +
+              'padding:24px;background:#f7f8fa;color:#1b1d21;font-family:system-ui,-apple-system,sans-serif;'
+            try {
+              var pref = localStorage.getItem('yejian:theme-preference')
+              var dark =
+                pref === 'dark' ||
+                (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+              if (dark) {
+                wrap.style.background = '#16181c'
+                wrap.style.color = '#ececf1'
+              }
+            } catch (error) {}
+            var box = document.createElement('div')
+            box.style.cssText = 'max-width:520px;width:100%;'
+            var h = document.createElement('h1')
+            h.style.cssText = 'font-size:20px;margin:0 0 10px;'
+            h.textContent = zh
+              ? (force ? '页面出现异常' : '页面没有加载出来')
+              : (force ? 'The page hit an error' : 'The page could not load')
+            var p = document.createElement('p')
+            p.style.cssText = 'font-size:13px;line-height:1.8;margin:0 0 14px;opacity:.8;'
+            p.textContent = zh
+              ? '本地聊天记录不会被删除。先点「重新加载」；如果还是这样，再点「清理缓存后重载」（只清网页缓存，不动聊天记录、设置和 API Key）。'
+              : 'Your local chats are safe. Try "Reload" first; if it still fails, use "Clear cache and reload" (web cache only — chats, settings and API key are kept).'
+            var actions = document.createElement('div')
+            actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;'
+            var mk = function (label, primary, handler) {
+              var b = document.createElement('button')
+              b.type = 'button'
+              b.textContent = label
+              b.style.cssText =
+                'min-height:40px;padding:0 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;' +
+                (primary
+                  ? 'border:none;background:#4d6bfe;color:#fff;'
+                  : 'border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;')
+              b.onclick = handler
+              actions.appendChild(b)
+            }
+            mk(zh ? '重新加载' : 'Reload', true, function () {
+              location.reload()
+            })
+            mk(zh ? '清理缓存后重载' : 'Clear cache and reload', false, function () {
+              var done = function () {
+                location.reload()
+              }
+              var clearCaches = function () {
+                if (!window.caches) return Promise.resolve()
+                return caches
+                  .keys()
+                  .then(function (keys) {
+                    return Promise.all(
+                      keys.map(function (key) {
+                        return caches.delete(key)
+                      })
+                    )
+                  })
+                  .catch(function () {})
+              }
+              var clearSw = function () {
+                if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) {
+                  return Promise.resolve()
+                }
+                return navigator.serviceWorker
+                  .getRegistrations()
+                  .then(function (rows) {
+                    return Promise.all(
+                      rows.map(function (row) {
+                        return row.unregister()
+                      })
+                    )
+                  })
+                  .catch(function () {})
+              }
+              clearCaches().then(clearSw).then(done, done)
+            })
+            var diag = ''
+            try {
+              diag =
+                'version=' + (version || '?') +
+                '\nua=' + navigator.userAgent +
+                '\nurl=' + location.href +
+                '\ntime=' + new Date().toISOString() +
+                '\nreason=' + (boot.reason || '?')
+              // 把主包记录过的最近错误一起带上，便于排查运行期白屏
+              var saved = JSON.parse(localStorage.getItem('yejian:diagnostics') || '[]')
+              if (saved && saved.length) {
+                diag +=
+                  '\nrecent=' +
+                  saved
+                    .slice(-5)
+                    .map(function (item) {
+                      return (item.level || '?') + ':' + String(item.message || '').slice(0, 150)
+                    })
+                    .join(' | ')
+              }
+            } catch (error) {}
+            mk(zh ? '复制诊断信息' : 'Copy diagnostics', false, function () {
+              var text = diag || 'no diagnostics'
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(function () {})
+              }
+            })
+            var hint = document.createElement('p')
+            hint.style.cssText = 'font-size:11px;line-height:1.6;margin:14px 0 0;opacity:.55;white-space:pre-wrap;'
+            hint.textContent = (version ? '夜笺 ' + version + ' · ' : '') + (zh
+              ? '如果反复出现，请把这张截图或「复制诊断信息」的内容发给开发者。'
+              : 'If this keeps happening, send this screenshot or the copied diagnostics to the developer.')
+            box.appendChild(h)
+            box.appendChild(p)
+            box.appendChild(actions)
+            box.appendChild(hint)
+            wrap.appendChild(box)
+            ;(document.body || document.documentElement).appendChild(wrap)
+          },
+        })
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (boot.mounted) return
+            var target = event.target
+            if (!target) return
+            var tag = (target.tagName || '').toUpperCase()
+            if (tag === 'SCRIPT' || tag === 'LINK') {
+              boot.reason = 'resource:' + (target.src || target.href || '')
+              boot.show(boot.reason)
+            }
+          },
+          true
+        )
+        window.addEventListener('unhandledrejection', function (event) {
+          if (boot.mounted) return
+          var reason = event.reason
+          boot.reason = (reason && (reason.message || reason)) + ''
+        })
+        setTimeout(function () {
+          if (boot.mounted) return
+          var root = document.getElementById('root')
+          if (root && root.firstChild) {
+            boot.ok()
+            return
+          }
+          boot.show('boot-timeout')
+        }, 12000)
+
+        // 运行期白屏守护：React 根被卸载/渲染进程异常清空时，给出可操作提示而不是纯白页。
+        var checkBlank = function (reason) {
+          if (!boot.mounted || boot.shown) return
+          var root = document.getElementById('root')
+          if (!root || root.childElementCount === 0) {
+            boot.show('post:' + reason, true)
+          }
+        }
+        window.addEventListener(
+          'error',
+          function () {
+            checkBlank('error')
+          },
+          true
+        )
+        window.addEventListener('unhandledrejection', function () {
+          checkBlank('rejection')
+        })
+        setInterval(function () {
+          checkBlank('root-empty')
+        }, 3000)
+      })()
+    </script>
+
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>夜笺经典版</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

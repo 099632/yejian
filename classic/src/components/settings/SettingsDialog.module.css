@@ -1,0 +1,96 @@
+
+.importProgress {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.migrateNeedKey {
+  font-size: 10px;
+  color: #d92d20;
+}
+
+.importAllExists {
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 17px;
+  color: #b54708;
+  background: #fffaeb;
+  box-shadow: inset 0 0 0 1px #fedf89;
+}
+
+.importSelectActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.exportPickerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.exportPickerHead button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-brand-text, #4d6bfe);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.exportPickerList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 46vh;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.exportPickerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+  cursor: pointer;
+}
+
+.exportPickerBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exportPickerTitle {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--dsw-alias-label-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.exportPickerMeta {
+  font-size: 10px;
+  color: var(--dsw-alias-label-tertiary);
+}

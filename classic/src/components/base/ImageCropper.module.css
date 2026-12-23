@@ -1,0 +1,82 @@
+.modal {
+  width: min(380px, calc(100vw - 24px));
+}
+.viewport {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  width: min(100%, 300px, calc((100dvh - min(48dvh, 175px)) * var(--crop-aspect)));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #17181c;
+  touch-action: none;
+  cursor: grab;
+}
+.viewport::before {
+  content: '';
+  display: block;
+  padding-top: var(--crop-height);
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.viewport img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+.grid::before,
+.grid::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.36);
+}
+.grid::before {
+  left: 33.33%;
+  right: 33.33%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+}
+.grid::after {
+  top: 33.33%;
+  bottom: 33.33%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+.controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--dsw-alias-brand-primary);
+}
+.hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-tertiary);
+}

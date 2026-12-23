@@ -1,0 +1,359 @@
+.ball {
+  position: fixed;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* 弹出/缩进去的位移过渡 */
+  transition: left 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+    top 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.2s ease;
+}
+
+.dragging {
+  cursor: grabbing;
+  opacity: 0.92;
+  /* 拖动时不要过渡，跟手 */
+  transition: none;
+}
+
+.ballIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- 导出面板（底部抽屉，手机占约 2/3 屏） ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.sheet {
+  position: fixed;
+  z-index: 951;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 64vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px 16px 0 0;
+  background: var(--dsw-alias-bg-layer-2, #fff);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 10px;
+  flex-shrink: 0;
+}
+
+.sheetTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dsw-alias-label-primary, #1b1d21);
+}
+
+.sheetClose {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.sheetBody {
+  padding: 4px 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+
+.segmented {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seg {
+  flex: 1;
+  min-width: 64px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: transparent;
+  color: var(--dsw-alias-label-primary, #1b1d21);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segActive {
+  border-color: var(--dsw-alias-brand-primary, #4d6bfe);
+  background: rgba(77, 107, 254, 0.08);
+  color: var(--dsw-alias-brand-text, #4d6bfe);
+}
+
+.folderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folderText {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folderBtn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  color: var(--dsw-alias-label-primary, #1b1d21);
+  font-size: 12px;
+}
+
+.primary {
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--dsw-alias-brand-primary, #4d6bfe);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  min-height: 42px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary, #1b1d21);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.danger {
+  min-height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #ef4444;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 32px;
+    width: 440px;
+    border-radius: 16px;
+    max-height: 72vh;
+  }
+}
+
+.ballChar {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #4d6bfe;
+}
+
+.ballDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4d6bfe;
+}
+
+.back {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-brand-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 内层视觉层：只负责按压/倾斜/光晕，不参与外层定位和贴边缩放 */
+.ballVisual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(1) rotate(var(--ball-tilt, 0deg));
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ball.pressed .ballVisual {
+  transform: scale(0.94) rotate(var(--ball-tilt, 0deg));
+}
+
+.ball.dragging .ballVisual {
+  transform: scale(1.06) rotate(var(--ball-tilt, 0deg));
+  transition: none;
+}
+
+.ball.dragging {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.ballVisual::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ball.pressed .ballVisual::after {
+  animation: ball-tap-halo 280ms ease-out;
+}
+
+@keyframes ball-tap-halo {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(77, 107, 254, 0.45);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 16px rgba(77, 107, 254, 0);
+  }
+}
+
+/* 关闭动效 */
+.ball[data-ball-motion='off'] .ballVisual,
+.ball[data-ball-motion='off'] .ballVisual::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 轻微：只保留按压缩放，不做倾斜/大阴影 */
+.ball[data-ball-motion='subtle'].dragging .ballVisual {
+  transform: scale(1.02);
+  transition: none;
+}
+
+.ball[data-ball-motion='subtle'].dragging {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+}
+
+/* 面板进出场：只动 opacity / translate，不影响桌面端 translateX 居中 */
+.backdrop {
+  animation: ball-backdrop-in 180ms ease-out;
+}
+
+.sheet {
+  animation: ball-sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ball-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ball-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ballVisual,
+  .ball.pressed .ballVisual,
+  .ball.dragging .ballVisual,
+  .ball[data-ball-motion='subtle'].dragging .ballVisual {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .ball.pressed .ballVisual::after,
+  .backdrop,
+  .sheet {
+    animation: none;
+  }
+}

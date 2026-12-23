@@ -1,0 +1,60 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 60px;
+  /* 右侧入口（上下文百分比）离屏幕边 10px；左侧菜单的 44px 触控区靠 margin 调整视觉位置，见 .menu */
+  padding: 12px 10px 4px;
+}
+
+/* 菜单按钮的 44px 触控区不变，图标保持 44px 内居中（回到 0.3.8 之前的样子），
+   再让整块向左借 6px：20px 图标的视觉左沿落在距屏幕边约 16px 处。
+   0.3.8 把图标贴到按钮左沿（10px）太挤，0.3.7 的纯居中（22px）又太远，这里取中间值。 */
+.menu {
+  margin-inline-start: -6px;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  /* 标题靠左：左侧只留 4px（从菜单按钮右沿算），右侧与「笺外/百分比」之间保留 12px */
+  margin: 0 12px 0 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+}
+
+.download {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.download:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-brand-text);
+}
+
+/* 小屏（≤400px）：压缩标题两侧留白和按钮间距，但两个入口之间仍保留可点击的间隔；左右内边距仍然一致 */
+@media not all and (min-width: 400px) {
+  .title {
+    margin: 0 8px 0 3px;
+  }
+
+  .actions {
+    gap: 9px;
+  }
+}
