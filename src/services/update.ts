@@ -1,3 +1,7 @@
+// 安装包和本地文件只在用户点击时打开下载页。
+export const isStandalone = () =>
+  typeof window.YeJianAndroid !== 'undefined' || !/^https?:$/.test(location.protocol)
+
 export type ReleaseInfo = {
   version: string
   versionCode: number

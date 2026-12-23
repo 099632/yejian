@@ -1,6 +1,10 @@
 # 在手机上使用夜笺
 
-## 网页与 PWA
+## 直接安装
+
+从 [Releases](https://github.com/099632/yejian/releases/latest) 下载带 android 的 APK。两版都使用包内资源，无需登录夜笺或访问原站。请先看[迁移步骤](../README.md#老用户怎样迁移)。开源首个独立版签名证书的 SHA-256 为 `abaf2e310832df666b86e4b5a7c94fa3bad596203ef344c137b59b3dcf53b4ce`。
+
+## 可选的网页与 PWA
 
 先按[首页说明](../README.md#自己运行)构建并部署 HTTPS 站点。用手机浏览器打开，在支持的浏览器中选择安装或添加到主屏幕。固定使用同一个入口，换入口前先导出历史对话与设置。模型对话需要联网。
 
@@ -34,6 +38,12 @@ bash android-apk/build.sh --classic
 
 ## HarmonyOS
 
-[harmony/](../harmony/) 提供 ArkWeb 工程，加载远端网页。先部署自己的 HTTPS 站点，将 [Index.ets](../harmony/entry/src/main/ets/pages/Index.ets) 中的 `https://example.invalid/` 改为该地址。默认占位地址无法访问。
+[harmony/](../harmony/) 的 ArkWeb 入口使用 `$rawfile('yejian/index.html')`，不需要站点地址。仓库根目录运行以下命令生成包内资源。
 
-使用 DevEco Studio 打开 `harmony/`，检查 SDK、应用标识和网络、麦克风权限，配置自己的签名后构建。请在设备上验证返回导航、存储、文件导入和权限。本次源码发布未验证鸿蒙构建或真机运行。
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+node scripts/prepare-harmony.mjs
+```
+
+然后用 DevEco Studio 打开 `harmony/`，配置 SDK、应用标识和自己的签名。资源目录 `entry/src/main/resources/rawfile/yejian/` 由脚本生成。请在设备上验证离线启动、存储、返回导航、文件导入、模型请求和权限。本次提供源工程，未发布 HAP，未验证鸿蒙构建或真机运行。

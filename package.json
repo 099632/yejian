@@ -1,6 +1,6 @@
 {
   "name": "yejian",
-  "version": "1.5.30",
+  "version": "1.5.31",
   "description": "夜笺 · 自带 API Key 的本地优先对话客户端",
   "license": "MIT",
   "private": true,
@@ -51,7 +51,7 @@
     "oxlint": "1.63.0",
     "typescript": "7.0.2"
   },
-  "releaseCode": 10530,
+  "releaseCode": 10531,
   "packageManager": "pnpm@11.25.0",
   "repository": {
     "type": "git",

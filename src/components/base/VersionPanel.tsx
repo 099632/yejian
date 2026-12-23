@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslate } from '../../i18n/index.js'
-import { checkUpdate, currentVersion, type UpdateResult } from '../../services/update.js'
+import { checkUpdate, isStandalone, currentVersion, type UpdateResult } from '../../services/update.js'
 import { clearWebCacheAndReload } from '../../services/nativeApp.js'
 import { Button } from './Button.js'
 import styles from './VersionPanel.module.css'
@@ -26,9 +26,15 @@ export const VersionPanel = () => {
       <div className={styles.row}>
         <span>{t('updateCurrent', { version })}</span>
         <div className={styles.actions}>
-          <Button size="s" variant="outlined" disabled={checking} onClick={() => void check()}>
-            {checking ? t('updateChecking') : t('updateCheck')}
-          </Button>
+          {isStandalone() ? (
+            <a className={styles.action} href="https://github.com/099632/yejian/releases/latest" target="_blank" rel="noopener noreferrer">
+              GitHub · {t('updateDownload')}
+            </a>
+          ) : (
+            <Button size="s" variant="outlined" disabled={checking} onClick={() => void check()}>
+              {checking ? t('updateChecking') : t('updateCheck')}
+            </Button>
+          )}
           <Button
             size="s"
             variant="outlined"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslate } from '../../i18n/index.js'
-import { checkUpdate, type ReleaseInfo } from '../../services/update.js'
+import { checkUpdate, isStandalone, type ReleaseInfo } from '../../services/update.js'
 import styles from './UpdateBanner.module.css'
 
 /** 启动后静默检查同站 version.json；有更新才出现，不依赖后端服务 */
@@ -10,6 +10,9 @@ export const UpdateBanner = () => {
   const [hiddenVersion, setHiddenVersion] = useState<string | null>(null)
 
   useEffect(() => {
+    if (isStandalone()) {
+      return
+    }
     let alive = true
     let timer = 0
     const check = () => {

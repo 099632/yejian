@@ -10,6 +10,9 @@
 export const detectVariant = async (
   fetchImpl: typeof fetch = fetch
 ): Promise<'new' | 'classic'> => {
+  if (typeof location !== 'undefined' && !/^https?:$/.test(location.protocol)) {
+    return 'new'
+  }
   try {
     const response = await fetchImpl(`variant.json?t=${Date.now()}`, { cache: 'no-store' })
     if (!response.ok) {

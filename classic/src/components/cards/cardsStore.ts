@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import narrator from '../../../public/cards/narrator.json' with { type: 'json' }
+import buddy from '../../../public/cards/oc-buddy.json' with { type: 'json' }
 import {
   loadCards,
   normalizeCard,
@@ -27,9 +29,9 @@ export const setCards = (cards: CharacterCard[]) => {
 export const refreshCards = () => useCards.setState({ cards: sortCards(loadCards()) })
 
 const BUILTIN_CARDS_KEY = 'yejian:builtin-cards-imported'
-const BUILTIN_CARDS: Array<{ id: string; path: string }> = [
-  { id: 'builtin-narrator', path: './cards/narrator.json' },
-  { id: 'builtin-oc-buddy', path: './cards/oc-buddy.json' },
+const BUILTIN_CARDS = [
+  { id: 'builtin-narrator', data: narrator },
+  { id: 'builtin-oc-buddy', data: buddy },
 ]
 
 /** 首次启动导入两张示例卡（叙述者 / OC搭子）；删掉后不会反复塞回。 */
@@ -45,11 +47,7 @@ export const ensureBuiltinCards = async (): Promise<void> => {
       if (existing.has(item.id)) {
         continue
       }
-      const response = await fetch(item.path)
-      if (!response.ok) {
-        return
-      }
-      const card = parseCardJson(await response.text())
+      const card = parseCardJson(JSON.stringify(item.data))
       added.push({
         ...card,
         id: item.id,
@@ -63,6 +61,6 @@ export const ensureBuiltinCards = async (): Promise<void> => {
     }
     localStorage.setItem(BUILTIN_CARDS_KEY, '1')
   } catch {
-    // 离线首次启动失败：下次启动再试
+    // 首次启动失败：下次启动再试
   }
 }

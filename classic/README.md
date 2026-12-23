@@ -1,6 +1,6 @@
 # 夜笺经典版
 
-保留独立的对戏界面、角色卡、世界书和记忆整理。可以[打开经典版](https://yejian-classic.bluezyh00.com/)或查看[迁移与备份说明](../README.md#第一次用夜笺)。
+保留独立的对戏界面、角色卡、世界书和记忆整理。可以[下载独立版](https://github.com/099632/yejian/releases/latest)或查看[迁移与备份说明](../README.md#老用户怎样迁移)。
 
 使用 Node.js 24 和 pnpm 11.25.0，从仓库根目录运行以下命令。
 

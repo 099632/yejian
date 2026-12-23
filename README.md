@@ -4,12 +4,35 @@
 <h1 align="center">夜笺 · YeJian</h1>
 <p align="center"><strong>把旧对话带走，用自己的 API Key 接着聊。</strong></p>
 <p align="center">
-  <a href="https://yejian.bluezyh00.com/">打开夜笺</a> ·
-  <a href="https://yejian-classic.bluezyh00.com/">经典版</a> ·
-  <a href="#自己运行">自己运行</a> ·
+  <a href="https://github.com/099632/yejian/releases/latest">下载独立版</a> ·
+  <a href="#老用户怎样迁移">老用户怎样迁移</a> ·
+  <a href="#自己运行">自行构建</a> ·
   <a href="docs/MOBILE.md">手机端构建</a> ·
   <a href="LICENSE">MIT</a>
 </p>
+
+## 下载就能用
+
+**不用搭服务器，也不用编译。** 页面、字体和示例都在包里。夜笺原站关闭后，独立版仍能启动、阅读本机记录和备份。生成回复需要连接你选择的模型服务。
+
+| 选择 | Android 手机 | Windows / macOS / Linux |
+| --- | --- | --- |
+| 新版 · 对戏、漫游、分章写作 | [下载 APK · 1.5.31](https://github.com/099632/yejian/releases/download/standalone-2026.12.23/yejian-1.5.31-android.apk) | [下载电脑 ZIP · 1.5.31](https://github.com/099632/yejian/releases/download/standalone-2026.12.23/yejian-1.5.31-desktop.zip) |
+| 经典版 · 熟悉的对戏界面 | [下载 APK · 0.21.85](https://github.com/099632/yejian/releases/download/standalone-2026.12.23/yejian-classic-0.21.85-android.apk) | [下载电脑 ZIP · 0.21.85](https://github.com/099632/yejian/releases/download/standalone-2026.12.23/yejian-classic-0.21.85-desktop.zip) |
+
+- **Android**　安装 APK，找到带「开源」字样的新图标。使用独立包名，可与原发行版共存。首次启动即可断网打开。
+- **电脑**　完整解压，双击文件夹里的 `index.html`，建议使用新版 Chrome 或 Edge。请保留整个文件夹，用固定的浏览器配置打开。浏览器可能限制本地文件存储或跨域请求，请先做小规模导入和测试。
+- **更新**　到 [Releases](https://github.com/099632/yejian/releases) 手动下载。可用 [SHA256SUMS.txt](https://github.com/099632/yejian/releases/download/standalone-2026.12.23/SHA256SUMS.txt) 核对文件。GitHub 自动生成的 Source code 包供开发者使用。
+
+## 老用户怎样迁移
+
+**请在原站关闭前完成备份。先不要卸载旧 App、清理浏览器或删除原来的主屏幕入口。** 旧网址、浏览器和安装包的存储相互独立，换入口不会自动带过来。
+
+1. 回到当初使用的入口，打开设置，分别导出「所有历史对话」和「设置」，将文件保存到应用外。新版的写作项目、漫游世界与存档等请另外导出可用内容，保留原始素材。
+2. 打开对应版本的独立版，先导入设置，再在「数据管理」导入历史 ZIP。重新填写 API Key。不要把备份包、设置或 Key 发到公开 Issue。
+3. 对照原入口核对重要会话、附件、角色和记忆，再试一次导出。确认新备份可用前请一直保留原件。旧版白屏时请保留数据，独立版无法直接读取另一个 App 的私有存储。
+
+## 为什么做夜笺
 
 夜笺最早是为那些在 DeepSeek 聊到一半、碰到额度限制的人做的。
 
@@ -30,16 +53,13 @@
 
 > **本地保存与联网请求**　对话主要保存在当前浏览器或设备里。网页、PWA、独立安装包和不同域名之间不会自动同步。发送消息时，所选服务商会收到请求所需的上下文，可能包括角色设定、记忆和附件。请只在信任的网页和接口上使用密钥。详见[隐私与安全](SECURITY.md)。
 
-## 选一个适合你的版本
+## 版本与源码
 
-| 入口 | 适合做什么 | 源码 |
-| --- | --- | --- |
-| [夜笺](https://yejian.bluezyh00.com/) | 对戏、角色卡、世界书、长期记忆，也可以探索世界和分章写作 | [主工程](src/) |
-| [夜笺经典版](https://yejian-classic.bluezyh00.com/) | 沿用熟悉的对戏界面，导入旧对话、管理人设和记忆 | [经典版工程](classic/) |
+[新版源码](src/) 与 [经典版源码](classic/) 各自构建。两版均支持旧对话导入、角色卡、世界书和记忆管理。
 
 新版默认打开「对戏」。想体验「漫游」和「执笔」，在「设置 → 关于」连续点底部版本号 5 次。可以从[示例世界](public/worlds/)或[示例角色卡](public/cards/)开始。
 
-公开源码基于新版 1.5.30 和经典版 0.21.84 整理。线上入口和旧安装包可能与源码不同。新版默认允许短回复自然结束，主动指定篇幅时仍可能自动补写。经典版部分 Android 设备的启动白屏仍待真机复核，遇到时请先保留应用数据。详见[新版记录](CHANGELOG.md)和[经典版记录](classic/CHANGELOG.md)。
+本次独立版为 1.5.31 和 0.21.85。新版默认允许短回复自然结束，主动指定篇幅时仍可能自动补写。经典版部分 Android 设备的启动白屏仍待真机复核，遇到时请先保留应用数据。详见[新版记录](CHANGELOG.md)和[经典版记录](classic/CHANGELOG.md)。
 
 ## 自己运行
 
@@ -61,9 +81,11 @@ pnpm test
 pnpm build
 ```
 
-构建后，将当前工程的 `dist/` 内容放在独立 HTTPS 站点的根目录。新版和经典版请用不同域名或子域名，避免本地数据和 Service Worker 互相影响。确保首页、`sw.js` 和 `version.json` 可以及时更新。浏览器直连的模型接口需要允许来自该站点的跨域请求。
+安装两版依赖后，从仓库根目录运行 `node scripts/package-offline.mjs`，得到 `offline-release/` 中的电脑包和两版带依赖许可的 `dist/`。解压后直接打开即可。
 
-- [Android 和 HarmonyOS](docs/MOBILE.md) · Android 可打包本地网页，HarmonyOS 示例加载自建站点。
+如需自行托管网页，可将当前工程的 `dist/` 内容放在独立 HTTPS 站点的根目录。新版和经典版请用不同域名或子域名，避免本地数据和 Service Worker 互相影响。确保首页、`sw.js` 和 `version.json` 可以及时更新。浏览器直连的模型接口需要允许来自该站点的跨域请求。
+
+- [Android 和 HarmonyOS](docs/MOBILE.md) · 两种工程均读取包内网页，鸿蒙工程尚未构建验证。
 - [参与开发](CONTRIBUTING.md) · React、TypeScript、Zustand、IndexedDB 和 Rspack。
 - [报告问题](https://github.com/099632/yejian/issues/new/choose) · 请用虚构内容复现，勿公开真实对话、诊断原件或 Key。
 

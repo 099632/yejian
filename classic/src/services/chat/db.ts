@@ -89,7 +89,7 @@ const resetDb = () => {
 }
 
 const openDatabase = () =>
-  openDB<ChatDB>('yejian', DB_VERSION, {
+  openDB<ChatDB>(typeof location !== 'undefined' && location.protocol === 'file:' ? 'yejian-file-classic' : 'yejian', DB_VERSION, {
     upgrade(db, _oldVersion, _newVersion, tx) {
       // 初始化当前格式需要的存储与索引，不迁移旧消息。
       for (const name of ['sessions', 'files', 'sessionsStaging', 'filesStaging'] as const) {

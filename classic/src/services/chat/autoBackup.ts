@@ -29,6 +29,7 @@ const MAX_SNAPSHOT_CHARS = 12_000_000
 const MAX_LOCAL_VALUE_CHARS = 512_000
 const SKIP_KEYS = new Set([
   'yejian:api-key',
+  'yejian:api-cards',
   'yejian:diagnostics',
   'yejian:has-chat-data',
   'yejian:auto-backup-at',
@@ -164,7 +165,7 @@ export const restoreAutoBackup = async (snapshot: AutoBackupSnapshot): Promise<R
   let settings = 0
   try {
     for (const [key, value] of Object.entries(snapshot.localStorage ?? {})) {
-      if (key.startsWith('yejian:') && localStorage.getItem(key) === null) {
+      if (key.startsWith('yejian:') && !SKIP_KEYS.has(key) && localStorage.getItem(key) === null) {
         localStorage.setItem(key, value)
         settings += 1
       }

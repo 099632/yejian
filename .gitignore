@@ -37,3 +37,6 @@ public/version.json
 public/build.json
 classic/public/version.json
 classic/public/build.json
+/offline-release/
+/harmony/entry/src/main/resources/rawfile/yejian/
+*.pass

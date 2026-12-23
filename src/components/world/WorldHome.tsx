@@ -15,10 +15,11 @@ import { WorldDocImportDialog } from './WorldDocImportDialog.js'
 import { WorldStImportDialog } from './WorldStImportDialog.js'
 import { downloadWorldTemplate } from '../../services/world/template.js'
 import { continueWorldSave } from '../../services/world/continue.js'
+import academy from '../../../public/worlds/starlight-academy.world.json' with { type: 'json' }
 import styles from './World.module.css'
 
 /** 内置示例世界包：第一次进入世界库时自动导入一次 */
-const BUILTIN_WORLD_IDS = ['starlight-academy']
+const BUILTIN_WORLD_IDS = [academy.id]
 
 /** 漫游首页：世界包列表 + 导入 + 开始/继续 */
 export const WorldHome = () => {
@@ -76,12 +77,7 @@ export const WorldHome = () => {
     void (async () => {
       for (const id of pending) {
         try {
-          const response = await fetch(`./worlds/${id}.world.json`)
-          if (!response.ok) {
-            syncedBuiltins.current.delete(id)
-            continue
-          }
-          const remote = (await response.json()) as {
+          const remote = academy as {
             version?: string
             lore?: Array<{ title?: string; content?: string }>
             meta?: Record<string, unknown>

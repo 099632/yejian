@@ -13,7 +13,7 @@
       // 首屏 HTML 解析前就把根背景设成当前主题，避免深色模式先闪一帧白屏。
       (function () {
         try {
-          var preference = localStorage.getItem('yejian:theme-preference')
+          var preference = localStorage.getItem((location.protocol === 'file:' ? 'yejian-file-new/' : '') + 'yejian:theme-preference')
           var dark =
             preference === 'dark' ||
             (preference !== 'light' &&
@@ -54,7 +54,7 @@
               'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;' +
               'padding:24px;background:#f7f8fa;color:#1b1d21;font-family:system-ui,-apple-system,sans-serif;'
             try {
-              var pref = localStorage.getItem('yejian:theme-preference')
+              var pref = localStorage.getItem((location.protocol === 'file:' ? 'yejian-file-new/' : '') + 'yejian:theme-preference')
               var dark =
                 pref === 'dark' ||
                 (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -135,7 +135,7 @@
                 '\ntime=' + new Date().toISOString() +
                 '\nreason=' + (boot.reason || '?')
               // 把主包记录过的最近错误一起带上，便于排查运行期白屏
-              var saved = JSON.parse(localStorage.getItem('yejian:diagnostics') || '[]')
+              var saved = JSON.parse(localStorage.getItem((location.protocol === 'file:' ? 'yejian-file-new/' : '') + 'yejian:diagnostics') || '[]')
               if (saved && saved.length) {
                 diag +=
                   '\nrecent=' +
@@ -221,7 +221,14 @@
 
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      if (/^https?:$/.test(location.protocol)) {
+        var manifest = document.createElement('link')
+        manifest.rel = 'manifest'
+        manifest.href = './manifest.webmanifest'
+        document.head.appendChild(manifest)
+      }
+    </script>
     <title>夜笺</title>
   </head>
   <body>
